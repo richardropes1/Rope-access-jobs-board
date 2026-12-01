@@ -62,6 +62,9 @@ button,select,input{min-height:44px}
 .field select:focus,.field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 .clear-btn{align-self:end;height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer}
 .clear-btn:hover{border-color:var(--ink)}
+.filters-toggle{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+.filters-toggle:hover{border-color:var(--ink)}
+.filters.collapsed .filter-grid,.filters.collapsed .quick{display:none}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .chip{border:1.5px solid var(--line);background:var(--surface);padding:8px 13px;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;min-height:38px}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -134,7 +137,7 @@ button,select,input{min-height:44px}
   <div class="filters">
     <div class="filters-top">
       <h2>Find your next job</h2>
-      <span class="count" id="resultCount" aria-live="polite">28 jobs showing</span>
+      <span class="count" id="resultCount" aria-live="polite">28 jobs showing</span><button class="filters-toggle" id="filtersToggle" type="button" aria-expanded="true">Hide filters</button>
     </div>
     <div class="filter-grid">
       <div class="field search">
@@ -1384,6 +1387,10 @@ button,select,input{min-height:44px}
     a.textContent='Report this job as filled';
     ap.appendChild(a);
   });
+  var filtersBox=document.querySelector('.filters'), toggleBtn=document.getElementById('filtersToggle');
+  function setFiltersCollapsed(c){ filtersBox.classList.toggle('collapsed',c); toggleBtn.textContent=c?'Show filters':'Hide filters'; toggleBtn.setAttribute('aria-expanded',c?'false':'true'); }
+  toggleBtn.addEventListener('click',function(){ setFiltersCollapsed(!filtersBox.classList.contains('collapsed')); });
+  if(window.matchMedia('(max-width:760px)').matches) setFiltersCollapsed(true);
   apply();
 })();
 </script>
